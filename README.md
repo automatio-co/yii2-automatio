@@ -7,7 +7,7 @@ Research on the web inside your Yii 2 application. The extension adds:
 
 It needs an API key of an Automatio account; each use spends credits of that account. English and German.
 
-![The research panel](docs/panel.png)
+![The research panel](https://raw.githubusercontent.com/automatio-co/yii2-automatio/main/docs/panel.png)
 
 ## Install
 
