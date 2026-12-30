@@ -1,0 +1,37 @@
+{
+    "name": "automatio/yii2-automatio",
+    "description": "Automatio for Yii 2: an application component for the agent API and a research panel for your backend",
+    "type": "yii2-extension",
+    "license": "MIT",
+    "keywords": [
+        "yii2",
+        "extension",
+        "ai",
+        "agent",
+        "research",
+        "automatio"
+    ],
+    "homepage": "https://github.com/automatio-co/yii2-automatio",
+    "authors": [
+        {
+            "name": "Automatio",
+            "email": "support@automatio.ai",
+            "homepage": "https://automatio.ai"
+        }
+    ],
+    "support": {
+        "email": "support@automatio.ai",
+        "issues": "https://github.com/automatio-co/yii2-automatio/issues",
+        "docs": "https://github.com/automatio-co/yii2-automatio#readme"
+    },
+    "require": {
+        "php": ">=7.4",
+        "automatio/automatio-php": "^1.1",
+        "yiisoft/yii2": "~2.0.14"
+    },
+    "autoload": {
+        "psr-4": {
+            "automatio\\yii2\\": "src/"
+        }
+    }
+}

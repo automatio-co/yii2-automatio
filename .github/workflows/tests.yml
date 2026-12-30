@@ -1,0 +1,49 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Yii 2
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: "8.4", app: "" }
+          - { php: "7.4", app: ":2.0.50" }
+    env:
+      AUTOMATIO_BASE_URL: http://127.0.0.1:8099/api/v1
+      AUTOMATIO_API_KEY: test-key
+      PHP_CLI_SERVER_WORKERS: 4
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, dom, json, curl, intl, gd
+          coverage: none
+      - run: git clone --depth 1 https://github.com/automatio-co/automatio-php
+      - name: The panel files are the ones of the PHP client
+        run: for f in desk.js desk.css; do diff automatio-php/resources/$f src/assets/$f; done
+      - name: The basic app of Yii with the extension
+        run: |
+          W=$GITHUB_WORKSPACE
+          composer create-project --no-interaction --no-progress --no-dev yiisoft/yii2-app-basic${{ matrix.app }} /tmp/app
+          cd /tmp/app
+          composer config repositories.plugin '{"type":"path","url":"'$W'","options":{"symlink":false,"versions":{"automatio/yii2-automatio":"1.0.0"}}}'
+          sed -i "s/defined('YII_\(DEBUG\|ENV\)')/true/" web/index.php yii
+          bash $W/test/setup.sh /tmp/app
+          node $W/automatio-php/testing/fake-api.mjs 8099 &
+          php -S 127.0.0.1:8080 -t /tmp/app/web > /tmp/server.log 2>&1 &
+      - name: A task from the command line
+        run: cd /tmp/app && php yii research/run "Heat pumps" | tee /tmp/answer.txt && grep -q '1 results' /tmp/answer.txt
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: mkdir -p shots && node test/e2e.mjs
+      - if: always()
+        run: grep -vE 'Accepted|Closing| \[(200|301|302|303|304)\]' /tmp/server.log | tail -30
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ matrix.php }}
+          path: shots

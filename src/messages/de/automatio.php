@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'Research a question' => 'Frage recherchieren',
+    'Write a draft' => 'Entwurf schreiben',
+    'Check a text' => 'Text prüfen',
+    'Read a page' => 'Seite lesen',
+    'What do you want to know? Name everything the agent needs, it does not see your site.' => 'Was möchten Sie wissen? Nennen Sie alles, was der Agent braucht. Er sieht Ihre Website nicht.',
+    'What should the article be about, and for whom?' => 'Worum soll es im Artikel gehen, und für wen ist er?',
+    'Paste the text whose statements should be checked.' => 'Fügen Sie den Text ein, dessen Aussagen geprüft werden sollen.',
+    'Start' => 'Starten',
+    'The agent is working. This can take a few minutes. You can leave this page and come back.' => 'Der Agent arbeitet. Das kann einige Minuten dauern. Sie können diese Seite verlassen und später zurückkommen.',
+    'Starting' => 'Wird gestartet',
+    'Reading the page' => 'Die Seite wird gelesen',
+    'The connection was lost. The task keeps running.' => 'Die Verbindung ist abgebrochen. Die Aufgabe läuft weiter.',
+    'Try again' => 'Erneut versuchen',
+    'Copy' => 'Kopieren',
+    'Copied' => 'Kopiert',
+    'Save as draft' => 'Als Entwurf speichern',
+    'Saving' => 'Wird gespeichert',
+    'Open the draft' => 'Entwurf öffnen',
+    'New question' => 'Neue Frage',
+    'credits spent' => 'Credits verbraucht',
+    'An AI wrote this. Check the sources before you publish it.' => 'Das hat eine KI geschrieben. Prüfen Sie die Quellen, bevor Sie es veröffentlichen.',
+    'No Automatio API key is set.' => 'Es ist kein Automatio-API-Schlüssel eingetragen.',
+    'Saved as a draft.' => 'Als Entwurf gespeichert.',
+];
