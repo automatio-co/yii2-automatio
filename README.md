@@ -26,7 +26,7 @@ Make an API key at [automatio.ai/integrations](https://automatio.ai/integrations
 ],
 ```
 
-Tested in a browser with the basic application of Yii 2 on PHP 8.4 and 7.4.
+Tested in a browser with the basic application of Yii 2 on PHP 8.4 and 8.1.
 
 ## The panel
 
